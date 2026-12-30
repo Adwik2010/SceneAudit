@@ -1,0 +1,107 @@
+{
+  "numpy": "2.4.2",
+  "h5py": "3.16.0",
+  "episodes": 1990,
+  "windows": 134345,
+  "unchanged": 134050,
+  "moved": 295,
+  "entered": 4,
+  "exited": 0,
+  "privileged_replay": {
+    "all": {
+      "windows": 134345,
+      "hit25": 12290,
+      "hit50": 134345,
+      "terminal50": 134344,
+      "exact50": 134234
+    },
+    "outside": {
+      "windows": 122059,
+      "hit25": 4,
+      "hit50": 122059,
+      "terminal50": 122058,
+      "exact50": 121951
+    },
+    "still_outside": {
+      "windows": 122055,
+      "hit25": 0,
+      "hit50": 122055,
+      "terminal50": 122054,
+      "exact50": 121947
+    },
+    "moved": {
+      "windows": 295,
+      "hit25": 11,
+      "hit50": 295,
+      "terminal50": 294,
+      "exact50": 184
+    }
+  },
+  "privileged_max_endpoint_error_px": 24.740419387817383,
+  "one_rgb_update": {
+    "all": {
+      "windows": 134345,
+      "hit25": 12290,
+      "hit50": 134343,
+      "terminal50": 134343,
+      "exact50": 0
+    },
+    "outside": {
+      "windows": 122059,
+      "hit25": 4,
+      "hit50": 122057,
+      "terminal50": 122057,
+      "exact50": 0
+    },
+    "still_outside": {
+      "windows": 122055,
+      "hit25": 0,
+      "hit50": 122053,
+      "terminal50": 122053,
+      "exact50": 0
+    },
+    "moved": {
+      "windows": 295,
+      "hit25": 11,
+      "hit50": 295,
+      "terminal50": 295,
+      "exact50": 0
+    }
+  },
+  "misses": [
+    {
+      "row": 889848,
+      "episode": 9667,
+      "feedback": [
+        95,
+        65
+      ],
+      "decoded_goal": [
+        134,
+        141
+      ],
+      "endpoint": [
+        134.3786163330078,
+        124.05695343017578
+      ],
+      "best_last_block_px": 17.424238204956055
+    },
+    {
+      "row": 889849,
+      "episode": 9667,
+      "feedback": [
+        99,
+        70
+      ],
+      "decoded_goal": [
+        129,
+        138
+      ],
+      "endpoint": [
+        129.5,
+        119.05695343017578
+      ],
+      "best_last_block_px": 19.34718894958496
+    }
+  ]
+}

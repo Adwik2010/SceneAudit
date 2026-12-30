@@ -1,0 +1,66 @@
+
+\section{Scope and recommendations}
+The experiment gives a counterexample to a specific inference from
+successful control to the necessity of seeing the initial scene.
+Wall contact is a legitimate capability. A benchmark can preserve that
+capability by reporting the original score alongside paired tasks with
+different information requirements. Our recommended minimum is a
+fixed sequence, a goal-only rule, a delayed observer and an informed
+control, all with the same budget and hit rule. State whether candidate
+generation is supplied, report the best shared choice, and check whether
+the bound survives arbitrary legal action sequences.
+
+\paragraph{How to use the test.}
+For a new controller, fix a pair and run it once on each member.
+Use the same random tape for both runs.
+Replay each chosen sequence in both worlds. The diagonal of this
+two-by-two table scores the actual decisions. The off-diagonal scores
+the same commands under the alternative hidden input. Their average
+over all four entries is the expected score when the displayed level
+is drawn uniformly and independently of the physical one. This replay requires open-loop
+commands. With feedback, compare the committed prefixes and allow
+a fresh continuation at the scheduled observation. Replaying an
+entire trajectory would remove the controller's ability to adapt.
+
+A score above the balanced ceiling in Section~\ref{sec:design} rules
+out complete omission under this contract. With independent random draws
+the ceiling holds only in expectation. A low score
+leaves several possibilities open. The proposal set might contain
+no solution, a useful feature might be unreadable, or the ranking
+rule might fail to exploit it. Report support before interpreting a
+small benefit from a correct image. Even a perfect score need only
+demonstrate sensitivity to the tested distinctions.
+
+\paragraph{Limits.}
+The corrected and original tasks share a deterministic world. The
+generated trials condition on successful demonstrations. The designed
+pairs deliberately change reachability. The fitted predictors share an
+encoder, and the learned comparisons replace native search with controlled
+plans. A test of what the released planner actually uses would require
+running its own search and intervening on its observations with the
+same feedback schedule. Our results establish neither a property of
+all planners nor a mechanism for general visual reasoning.
+
+\subsection*{AI use statement}
+This is an AI-generated research record. A human supplied the question
+and revision request. Generative AI agents performed literature review,
+hypothesis development, experimental design, synthetic data generation,
+data preparation, mathematical derivations and proofs, implementation,
+experiments, analysis, interpretation, internal review, writing,
+figure construction and formatting.
+Separate agents repeated calculations and challenged the claims.
+No primary human authorship, independent human verification or conference
+submission is claimed.
+
+\subsection*{Ethics statement}
+The study uses simulations and public benchmark materials. A high score
+under a restricted observation budget is a property of an evaluation,
+not evidence of misconduct by benchmark or model authors.
+
+\subsection*{Reproducibility statement}
+The appendix gives the controller, data splits, synthetic generators,
+witnesses, proofs and scoring rules. The companion project includes
+executable checks, plan digests and numerical tables. The project omits
+model weights and the original image archive. We report descriptive
+contrasts without null-hypothesis tests. Intervals quantify sampling variation conditional on
+the stated designs and fitted policies.

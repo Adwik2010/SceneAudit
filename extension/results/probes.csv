@@ -1,0 +1,5 @@
+model,shift,n,distinct,base_correct,unseen_correct,unseen_n,x_correct,h1_top,h1_bottom
+lewm,0,512,294,503,247,256,504,256,0
+lewm,52,512,294,440,219,256,444,10,21
+ngc,0,512,294,435,220,256,440,256,0
+ngc,52,512,294,393,187,256,388,20,0

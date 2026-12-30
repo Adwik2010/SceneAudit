@@ -1,0 +1,14 @@
+{
+  "source": "1ca3dba15c2f56ca6b7173da9a67b819a74184981445c5b8be6cda7e2d434521",
+  "simulator": "6383518b779a5393964303fa2af752ddf48394387b32965c6599929bab56e634",
+  "policy": "647615efcd97f981153c17bf202476cc186320bd1bb05c3c5373ec4fa52180ea",
+  "numpy": "2.6.0",
+  "input_files": {
+    "trials.npz": "d3e7e538720b2b0276525d35f205c7143591bca85b4742a77a9a7a8d3379cb88",
+    "pixels.npz": "84d16ab84f271ca9b0b111deb999dc7cd8d0a948c34ad5fcce00659cb537ce0c",
+    "train_blind.npz": "8068e5ecb5416e7c189c989ddc61efe42e5c00f47ef8ae07906222fab353b108",
+    "validation_blind.npz": "a257aa23fb48ace8badb9d0bef91320a43c5a88779ea7930da8a9614fa0efcac",
+    "official_blind.npz": "f7382cdef2b77839abaee72bba4bab2cc5ed4885ab1435f5ae56899a827efbc1",
+    "confirmation_blind.npz": "5cb1cdacc5f5df8f23ecd5ce34d28fd93e0bd66952a8dc0c6a7049f8a6ad3065"
+  }
+}

@@ -1,0 +1,72 @@
+
+\section{Does the shortcut survive corrected evaluation?}
+\label{sec:clear}
+\paragraph{The correction.}
+We use CLEAR-LeWM v0.8.0, revision \texttt{e8292bb}
+\citep{clear}, with a disk of radius seven swept continuously along each move.
+Contact removes the inward component and permits sliding. The source must
+cross rooms with clear endpoints and 25 legal transitions. Initially solved
+pairs are removed separately for each criterion. Moderate requires distance
+below 16. Strict requires distance below eight, a valid route up to the hit,
+a full-clearance crossing and arrival on the goal side. Both allow 50 actions.
+These are local replays of the published rules. We do not run the official
+model search or claim a leaderboard result.
+
+\paragraph{Development on public lists.}
+On the three published lists per criterion, the original controller scored
+300/300 Moderate and 95/300 Strict. The lists overlap.
+The fixed sequence scored 191/300 and 124/300, and the delayed observer
+299/300 and 287/300, respectively. Of 205 Strict misses,
+195 never reached the smaller disk. In its common route, the controller
+subtracts a margin of ten pixels from each return distance before rounding
+up the number of commands. This can leave the endpoint too far away.
+\emph{After inspecting the lists}, we changed this margin from ten to zero.
+The revised controller solved 279/300 Strict. The full census in
+Table~\ref{tab:clear} includes those lists. It is exploratory.
+
+\begin{table}[ht]
+\caption{Goal-only transfer under corrected dynamics. Counts use one window
+as the unit. E gives first-hit success (\%) after averaging within episode.
+The new sources have one window per episode. The last column counts Strict
+success at action 50 where applicable and Moderate success for the first row.
+Entries are ordered by return margin, 10 then 0 pixels.}
+\label{tab:clear}\centering
+\begin{tabular}{@{}lrr r r r@{}}
+\toprule
+Source and criterion & Episodes & Windows & By 50 & E (\%) & At 50\\
+\midrule
+Archive, Moderate & 1,415 & 8,294 & 8,274 / 8,248 & 99.70 / 99.72 & 8,246 / 7,915\\
+Archive, Strict & 1,421 & 8,325 & 2,321 / 7,602 & 32.90 / 94.17 & 517 / 6,839\\
+\midrule
+Heading, Strict & 1,024 & 1,024 & 421 / 931 & 41.11 / 90.92 & 160 / 811\\
+Waypoints, Strict & 1,024 & 1,024 & 235 / 890 & 22.95 / 86.91 & 70 / 791\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Strict pool adds 31 windows that would start inside the Moderate radius.
+On the common 8,294 windows the original controller reaches distance below
+16 on 8,274 trials. Tightening only the distance leaves 2,439. The route and
+side requirements then leave 2,308. Imposing those gates first retains
+8,150. Much of this performance gap is about precision. The change is
+also imperfect. It gains 5,413 Strict hits but loses 132, and it loses
+26 Moderate hits on net under window weighting.
+
+\paragraph{Replication with both rules fixed.}
+Before generating new episodes, we recorded hashes of the rules, simulator,
+eligibility conditions, seed and analysis plan. One generator sends the
+agent on a noisy constant heading toward the door. The other connects
+independently drawn positions through two waypoints. The actual position
+after 25 actions defines the goal. Neither generator reads any archived
+trajectory. We retained the first 1,024 eligible draws from 1,166 and 7,303
+proposals, respectively. Appendix~\ref{app:fresh} gives the conditioning
+and exclusion counts. These are new samples in the same geometry.
+
+The zero-margin improvement on Strict was 49.80 points for headings
+$[46.39,53.13]$ and 63.96 for waypoints $[60.74,67.09]$.
+Intervals use 10,000 paired episode bootstrap draws within source.
+There were 533 gains and 23 losses on headings, 680 gains and 25 losses
+on waypoints. Both policies issue identical commands through step 31.
+They first reached Strict success by step 25 in the same 290 and 148
+episodes, respectively. The gains come late. This controller uses a goal,
+a known layout and time for a return trip.

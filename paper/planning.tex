@@ -1,0 +1,80 @@
+
+\section{When the available plans change the answer}
+\label{sec:menu}
+For the remainder of the paper we return to the \textbf{original collision law}.
+The following numerical bounds do not apply to swept-disk dynamics.
+We vary one factor at a time while fixing everything visible to the restricted
+controller. For each balanced pair, let $U_{ij}$ be the binary outcome of
+executing plan $j$ in world $i$. The best common choice has value
+\begin{equation}
+ B_{\mathcal A}=\max_{j\in\mathcal A}\tfrac12(U_{1j}+U_{2j}),\qquad
+ C_{\mathcal A}=\tfrac12\sum_{i=1}^2\max_{j\in\mathcal A}U_{ij}.
+\label{eq:bounds}
+\end{equation}
+A random choice independent of the hidden level averages column means and
+cannot exceed $B_{\mathcal A}$ in expectation. $C_{\mathcal A}$ gives
+the best selection with the row revealed. The gap can narrow if we expand
+$\mathcal A$. This is consequential when evaluating learned world models
+on common candidates.
+
+\paragraph{A one-pixel intervention.}
+Start at $x=60$. The start and target heights independently take values 57 or
+93. The divider at $x=112$ has an opening centered at either 49 or 101.
+The controller knows both dot positions and possible maps. No observation
+reveals which map is real. For each dot pair, 38,610 shared sequences arise
+from three balanced multisets of commands (Appendix~\ref{app:menu}).
+Changing the target $x$ from 170 to 171 changes none of the $8\times38{,}610$
+binary labels. Every row has a winner, but no column wins both doors for
+any dot pair. The finite menu therefore puts the map-blind ceiling at
+one half in both experiments.
+
+\begin{figure}[ht]
+\centering
+\input{boundary}
+\caption{The same late trajectory ends at 154.5 in both tests. The open
+circle is the excluded left edge of the goal interval at the goal height.
+A change of one pixel moves that edge past the endpoint. The other
+trajectory ends at 174.5 and succeeds in both tests.}
+\label{fig:pixel}
+\end{figure}
+
+\paragraph{An upper bound without a menu.}
+As shown in Figure~\ref{fig:pixel}, the unrestricted answer depends on
+half a pixel. Each proposed coordinate changes by at most five and is
+clipped to $[21,203]$. Within 15.75 pixels vertically of the door, a move
+passes freely. Outside this band a step starting at $x<112$ and proposing
+$x'>100$ returns to 99.5. Starting on the right, including equality, a
+proposal below 124 goes to 124.5. Vertical motion is unaffected.
+
+Both runs have identical heights under common commands. The first side
+change takes at least 11 steps. The opening bands are 20.5 pixels apart,
+so the other run remains at $x\leq100$ through four further actions. It
+needs at least three more to cross. The later crossing is at step 18 or
+later, at $x\leq117$. One step later it can reach at most 124.5, including
+the wall push. Each subsequent step adds at most five to this upper bound.
+Hence the later run cannot pass $124.5+6(5)=154.5$ by step 25.
+For the target at 171 even the best horizontal error exceeds 16.
+
+\paragraph{Attainment.}
+For target height 57 aim vertically at 85.5 through step 11, then 64.5
+through 18. At 19 move to 65.5 to obtain the forward wall correction.
+Finish at 57. Command full rightward speed except for zero horizontal
+motion on steps 12--15. Reflect heights about 75 for a target at 93.
+Table~\ref{tab:pixel} gives the resulting optima. One additional rightward
+step at constant height makes even the later endpoint reach 159.5.
+
+\begin{table}[ht]
+\caption{Best map-blind counts over eight equally weighted cells. Extending
+the fixed menu means appending a zero command. Free control permits any
+common sequence of the indicated length for each dot pair.}
+\label{tab:pixel}\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Target $x$ & Steps & Fixed menu & Free control & Later endpoint $x$\\
+\midrule
+170 &25&4/8&8/8&154.5\\
+171 &25&4/8&4/8&154.5\\
+171 &26&4/8&8/8&159.5\\
+\bottomrule
+\end{tabular}
+\end{table}

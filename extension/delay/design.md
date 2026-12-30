@@ -1,0 +1,3 @@
+## Fixed before replay and controller scoring
+
+This is a post hoc diagnostic on previously exposed data. Use all 134,345 windows from the weighting study's restricted sampler. Keep every overlap. Count starts exactly unchanged by 25 raw zero actions. For the reachability witness only, append the 25 recorded commands. Separately use the single plan in policy.py with red-minus-green argmaxes of the simulated step-25 RGB and native goal RGB. No policy comparisons or tuning. In both cases count strict distance below 16 at any executed step, report endpoints separately, and repeat for starts initially at least 16 away. Report delayed successes among those still outside after waiting.

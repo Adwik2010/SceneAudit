@@ -1,0 +1,56 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{CLEAR-LeWM contributors}(2026)]{clear}
+{CLEAR-LeWM contributors}.
+\newblock {CLEAR-LeWM v0.8.0}: {TwoRoom} evaluation guide, runtime and manifests.
+\newblock Software release, revision e8292bb, 2026.
+\newblock URL \url{https://github.com/DavidSunok/CLEAR-LeWM}.
+
+\bibitem[Erdmann \& Mason(1988)Erdmann and Mason]{erdmann}
+Michael Erdmann and Matthew~T. Mason.
+\newblock An exploration of sensorless manipulation.
+\newblock \emph{IEEE Journal on Robotics and Automation}, 4\penalty0 (4), 1988.
+\newblock URL \url{https://publications.ri.cmu.edu/an-exploration-of-sensorless-manipulation}.
+
+\bibitem[Lei(2026)]{lei}
+Yingjie Lei.
+\newblock {How World Models Misjudge Actions: A Case Study of LeWM}.
+\newblock \emph{arXiv preprint arXiv:2612.32755}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.32755}.
+
+\bibitem[Lu et~al.(2026)Lu, Fayyazi, Yeo, Lu, Lee, Kamal, and Pedram]{lu}
+Chan~Aristella Lu, Arya Fayyazi, Junil Yeo, Jin Lu, Kyu~Hyung Lee, Mehdi Kamal, and Massoud Pedram.
+\newblock {When Do Better Visual World Models Make Better Plans? Decision-Aligned Selection for Latent Planning}.
+\newblock \emph{arXiv preprint arXiv:2611.28919}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.28919}.
+
+\bibitem[Maes et~al.(2026)Maes, {Le Lidec}, Scieur, LeCun, and Balestriero]{maes}
+Lucas Maes, Quentin {Le Lidec}, Damien Scieur, Yann LeCun, and Randall Balestriero.
+\newblock {LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels}.
+\newblock \emph{arXiv preprint arXiv:2603.19312v3}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.19312v3}.
+
+\bibitem[Singh(2026)]{singh}
+Joyjeet Singh.
+\newblock {The Evaluation Protocol Determines the Result: An Independent Reproduction of LeWorldModel on TwoRoom}.
+\newblock \emph{arXiv preprint arXiv:2608.10145}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.10145}.
+
+\bibitem[Sun et~al.(2026)Sun, Geng, Du, Xu, Wang, Liu, Wang, Yang, Huang, Luo, Chen, Zhang, Hong, Wang, Zhu, Feng, Wang, Dong, Zhao, and Zhang]{sun}
+Junhan Sun, Qizhao Geng, Jiawei Du, Haoyan Xu, Yuchen Wang, Mingzhe Liu, Qiaozhi Wang, Guangxin Yang, Zengxiang Huang, Haoyang Luo, Jianjie Chen, Haifeng Zhang, Zhengdong Hong, Jingjing Wang, Yuke Zhu, Yigui Feng, Zhexiong Wang, Fanrong Dong, Hao Zhao, and Guofeng Zhang.
+\newblock {INTACT: Isomorphic Intent-to-Action Learning for Search-Free World Models}.
+\newblock \emph{arXiv preprint arXiv:2607.26056v2}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.26056v2}.
+
+\bibitem[Wen et~al.(2026)Wen, Xu, Lei, Dai, Liu, and Huang]{wen}
+Peisong Wen, Qianqian Xu, Minye Lei, Siran Dai, Yang Liu, and Qingming Huang.
+\newblock {Slot-JEPA: Object-Structured Prediction Interfaces for Latent World Models}.
+\newblock \emph{arXiv preprint arXiv:2610.28074}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.28074}.
+
+\end{thebibliography}

@@ -1,0 +1,36 @@
+{
+  "mode": "moderate",
+  "numpy": "2.4.2",
+  "torch": "2.16.0+cpu",
+  "python": "3.12.15",
+  "results": {
+    "heading": {
+      "episodes": 1024,
+      "policy_runs": 2048,
+      "demos_replayed": 0,
+      "goal_images_differing_in_bytes": 1024,
+      "mismatches": {
+        "goal_decoder": 0,
+        "first_step": 0,
+        "terminal": 0,
+        "final_state": 0,
+        "crossing": 0,
+        "route": 0
+      }
+    },
+    "waypoints": {
+      "episodes": 1024,
+      "policy_runs": 2048,
+      "demos_replayed": 0,
+      "goal_images_differing_in_bytes": 1024,
+      "mismatches": {
+        "goal_decoder": 0,
+        "first_step": 0,
+        "terminal": 0,
+        "final_state": 0,
+        "crossing": 0,
+        "route": 0
+      }
+    }
+  }
+}

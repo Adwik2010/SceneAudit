@@ -1,0 +1,31 @@
+Checking trajectory/check.py
+Checking extension/controls_check.py
+Checking extension/test_challenge.py
+Checking extension/bridge.py
+Checking extension/certify.py
+Checking extension/temporal_x.py
+Checking transfer/verify.py
+Checking fits/replay.py
+Matched fits\results\counts.csv 126 rows
+Matched fits\results\effects.csv 90 rows
+Matched fits\results\layouts.csv 1152 rows
+Matched fits\results\probes.csv 6 rows
+Matched fits\results\training.csv 48 rows
+Checking extension/balance.py
+Matched extension\results\balanced.csv 240 rows
+Checking extension/delay_check.py
+Matched extension\results\delay.csv 3 rows
+Checking extension/repeats_check.py
+Matched extension\results\repeats.csv 6 rows
+Matched extension\results\repeated_effects.csv 5 rows
+Checking extension/continuous.py
+Checking extension/feedback.py
+Matched extension\results\feedback.csv 1240 rows
+Checking extension/clear/test_transfer.py
+Matched extension\results\clear.csv 3000 rows
+Checking extension/clear/census.py
+Matched extension\results\clear_census.csv 60 rows
+Checking extension/pixels/paired.py
+Matched extension\results\paired.csv 48 rows
+Checking extension/clear/reference/compare.py
+All requested offline checks passed.

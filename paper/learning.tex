@@ -1,0 +1,88 @@
+
+\section{Does the representation help choose an action?}
+\label{sec:learn}
+\paragraph{Did the search propose a solution?}
+For 64 fresh layouts from the 25-step construction, we evaluate two
+sources of plans on the very same 512 cases. The first menu supplies
+one witness per cell, shuffled and shared across the eight cells.
+The second enumerates 173 vertical waypoints, one per integer height
+from 26 to 198, using the dot locations but no wall information.
+The controller drives toward a waypoint through step 11, then toward
+the target. Table~\ref{tab:support} separates support, the number of
+cases with any winning proposal, from ranking. Under binary success
+the oracle can solve exactly the supported cases.
+
+\begin{table}[ht]
+\caption{Selection on identical layouts. Entries are hits out of 512.
+The last two columns use the same varied-training fits in seed order
+9121--9123. The local hit count is identical across fits.}
+\label{tab:support}\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Slots per trial & Winning slots / all & Supported (oracle) & Local & Absolute\\
+\midrule
+8 supplied & 600 / 4,096 & 512 & 512 & 363, 217, 363\\
+173 generated & 17,821 / 88,576 & 433 & 433 & 295, 377, 429\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The generated counts include repeated plans. From step 1 to 11 the
+dot can move at most 55 pixels vertically. Collapsing identical commands
+leaves 111 sequences per case, with 8,555 wins in 56,832 entries.
+The oracle remains at 433. The eight supplied plans are distinct.
+
+Both predictors learn one-step contact behavior from 4,096 RGB transition
+pairs per fit. The local predictor counts bright pixels around the
+projected height at the wall. The absolute predictor uses height and
+the estimated center of the opening. Both rank by predicted final
+distance. The local predictor makes no ranking errors on supported cases.
+Every one of its 79 misses lacks a winning proposal. Swapping its wall
+measurement across doors yields zero successes with either bank.
+The absolute predictor makes 138, 56 and 4 ranking errors on the generated
+bank. This separates a proposal failure from a failure to use the scene.
+The local predictor knows the divider position and the generator knows
+the crossing schedule. These are strong inductive assumptions.
+
+\paragraph{Readable features and decisions.}
+In a separate, less time-constrained family, the release checkpoint of
+LeWorldModel and a same-architecture retraining choose among eight plans.
+Each solves 256/256 cases at the familiar opening and 0/256 after moving it
+from 49 to 101. Actual simulated endpoints encoded by the models permit
+perfect choices. We fit a nearest-centroid door classifier on embeddings
+at even horizontal coordinates and test on odd, then reverse. We collapse
+identical images before both training and testing. Correct counts are
+286/294 and 251/294, respectively. A readable feature can coexist with a
+bad decision. Neither test localizes the failure inside the network.
+
+This comparison also exposes a limitation of the eight-plan test.
+On the same 512 unshifted cases, a selector blind to the door can solve
+at most 256 with the supplied plans. With free commands and only the
+dot positions and two possible openings, one rule solves 484 by action
+25 and all 512 by 26. The 25-step bound in Section~\ref{sec:design}
+depends on the tighter geometry there.
+
+\paragraph{Comparing correct and uninformative doors.}
+Let $M$ be success with the correct opening and $W$ success after displaying
+the alternative opening in both images. Hold the physical world fixed.
+Drawing uniformly from the two openings independently of the true one gives
+$L=(M+W)/2$ exactly. For paired models trained with fixed and varied walls,
+let $\Delta$ denote varied minus fixed. The additional gain attributable
+to displaying the correct wall in this comparison is
+\begin{equation}
+\Delta(M-L)=\tfrac12(\Delta M-\Delta W).
+\label{eq:alignment}
+\end{equation}
+A general improvement in selecting plans may persist under this
+randomization. A zero net benefit can hide changes in individual choices.
+
+We freeze the released encoder and fit the predictor and action and
+prediction projections for eight epochs on 512 matched trajectories per arm.
+The fixed arm sees door 49, the varied arm sees 49, 101 and 153. In three
+earlier paired draws, $\Delta M$ was $+10.19$ points and $\Delta L$ was
+$+9.98$. The difference was $+0.21$ $[-0.15,0.57]$. The gain was confined to
+the 52-pixel translation. On separate layouts with held-out doors at
+75 and 127, $\Delta M$ was $-1.43$ points $[-3.58,0.72]$. Both 95\%
+intervals use 40,000 paired layout resamples after averaging over fits. We repeated the intervention on a fresh
+training draw and new layouts with four previously unused test heights.
+\input{fresh}

@@ -1,0 +1,4 @@
+# Preserve byte-level scientific source and policy locks on all platforms.
+* -text
+*.npz binary
+*.pdf binary

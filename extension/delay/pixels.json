@@ -1,0 +1,8 @@
+{
+  "step25_renderer": "rooms.render",
+  "frames": 134345,
+  "numpy": "2.4.2",
+  "rgb_sha256": "78889f15296e491cd66cf5c2a20908eec5567febb5afc6c66e856b0cb52a74f0",
+  "xy_sha256": "0cacdad8cae9cfe232478deaecb062ec97450f642c4c31a779f38371382bf481",
+  "rows_sha256": "c33f745563f20d957f291e41b0848134e2cd662da672a24173cc9a944ec6b38e"
+}

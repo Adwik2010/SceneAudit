@@ -1,0 +1,30 @@
+Command: latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.4)  29 DEC 2026 20:03
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Output: Output written on main.pdf (12 pages, 283203 bytes).
+Main text pages 1-8. References and appendices pages 9-12.
+Bibliography: 8 entries. No unresolved citations or cross-references.
+No overfull boxes. Vertical whitespace diagnostics are listed below.
+Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 2027) has occurred while \output is active []
+Underfull \vbox (badness 2970) has occurred while \output is active []
+All five author-kit dependency files match the downloaded originals.
+All fonts in page and nested figure resources are embedded.
+/AAAAAA+BitstreamVeraSans-Bold
+/AAAAAA+BitstreamVeraSans-Roman
+/ALVSVR+NimbusSanL-Bold
+/BJBGKY+CMMI7
+/CQLQKD+NimbusMonL-Regu
+/DDJJEF+CMMI10
+/HJJVQD+NimbusRomNo9L-Regu
+/IUAWSM+CMSY9
+/JCQNOB+CMSY7
+/NORXKZ+NimbusRomNo9L-Medi
+/OOOOUJ+CMR10
+/SETTKZ+NimbusRomNo9L-ReguItal
+/SFUHWC+CMEX10
+/TZQVKP+CMR7
+/WUIPFK+CMR9
+/XPFRMJ+CMMI9
+/ZUGXFL+CMSY10
+SHA-256 main.pdf: 4e919e76726bc24632c9f7f83c3d65cfd09f4572f5e164563dcf5937d4366842

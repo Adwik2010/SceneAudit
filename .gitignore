@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+*.aux
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+paper/main.log
+local-data/
+*.pt
+*.h5
+*.tar.zst

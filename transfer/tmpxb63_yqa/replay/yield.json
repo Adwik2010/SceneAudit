@@ -1,0 +1,20 @@
+{
+  "heading": {
+    "proposals": 1166,
+    "budget": 0,
+    "invalid_segment": 0,
+    "same_side_or_center": 142,
+    "no_clear_crossing": 0,
+    "initially_close": 0,
+    "accepted": 1024
+  },
+  "waypoints": {
+    "proposals": 7303,
+    "budget": 6279,
+    "invalid_segment": 0,
+    "same_side_or_center": 0,
+    "no_clear_crossing": 0,
+    "initially_close": 0,
+    "accepted": 1024
+  }
+}

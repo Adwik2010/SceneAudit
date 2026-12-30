@@ -1,0 +1,13 @@
+arm,kind,seed,aligned,aligned_terminal,swapped,swapped_terminal
+fixed,absolute,9121,130,130,130,130
+fixed,local,9121,433,433,0,0
+varied,absolute,9121,295,295,0,0
+varied,local,9121,433,433,0,0
+fixed,absolute,9122,130,130,130,130
+fixed,local,9122,433,433,0,0
+varied,absolute,9122,377,377,0,0
+varied,local,9122,433,433,0,0
+fixed,absolute,9123,130,130,130,130
+fixed,local,9123,433,433,0,0
+varied,absolute,9123,429,429,0,0
+varied,local,9123,433,433,0,0

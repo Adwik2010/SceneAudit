@@ -1,0 +1,67 @@
+
+\section{Forcing different first decisions}
+\label{sec:design}
+The public horizon permits waiting. We therefore change the start--goal
+distribution while retaining the original commands, collision rule and
+first-hit test. The repaired cases are deliberately challenging.
+They need not lie 25 steps apart in a demonstration. A human evaluating
+a controller should report both the native score and this separate diagnostic.
+
+\paragraph{A sharp observation deadline.}
+Fix the map at door 49, the goal at $(203,178)$ and the two equally likely
+starts at $(21,21)$ and $(21,203)$. A start-blind controller receives the
+goal, possible starts and dynamics, issues $k$ common commands, then sees
+the exact state and chooses a suffix. No other signal is available.
+With 50 commands the optimal success rate is
+\begin{equation}
+V(k)=\begin{cases}
+1 & 0\le k\le21,\\
+1/2 & 22\le k\le 50.
+\end{cases}
+\label{eq:refresh}
+\end{equation}
+
+\textbf{Proof.}
+From height 203 at least 28 negative vertical commands are needed to
+enter the band $y\le64.75$. Until entry the agent is at $x\le100$.
+Reaching $x\ge112$ for the first time requires at least three steps
+including entry. At that crossing $y\le64.75$.
+After crossing it still needs at least 20 positive moves to exceed
+$y=162$. A successful crossing must therefore occur by step 30,
+and band entry by step 28. Every one of the first 28 commands must have
+negative vertical component. From height 21, reaching $y>162$ requires
+at least 29 positive moves. Committing to 22 negative commands leaves
+only 28. This incompatibility persists even if the suffix receives the
+full history. Coupling the random tape across starts gives the same
+upper bound for randomized policies.
+
+For equality at 21, drive right at full speed throughout. Move upward
+by five for 21 steps. The resulting heights are 21 and 98. From 21 use
+29 positive steps. From 98 use seven negative steps, two holds and
+20 positive steps. The endpoints are $(203,166)$ and $(203,163)$,
+respectively. An earlier observation can select the same branch.
+A controller without any observation can always commit to the solution
+for one start. This proves Equation~\ref{eq:refresh}. At the public
+refresh time of 25, ignoring the start therefore costs at least 50
+points against informed control on this pair. One bit identifying the
+start suffices. Earlier feedback can substitute for that bit.
+
+\paragraph{Other missing inputs.}
+For 25 actions without feedback we cross two starts, two goals and two
+openings on each of 64 layouts. Each omission independently caps success
+at 50\%, even for freely chosen real commands. The proof uses the fact that
+a hit requires crossing at step 11 or 12 and arrival at step 24 or 25.
+One common sequence cannot accommodate both starting heights, visit both
+opening bands on time, or reach both goal disks in consecutive steps
+(Appendix~\ref{app:proofs}). An RGB rule succeeds on all 512 trials.
+Concealing the wall in \emph{both} images makes each map pair byte-identical. A fixed upper-door rule attains the resulting ceiling of 256/512.
+
+These guarantees have a measurable failure point. On the same family,
+three different policies omitting the goal, map or start solve every case
+by steps 31, 35 or 47, respectively. We verified these witnesses over
+23,040 parameter settings. At 50 steps with a refresh at 25 we instead
+use separate balanced tests for start, map and goal. They share the
+timing of the public task. An informed RGB controller solves all 1,240
+constructed cases. The start experiment has 240 rows but unequal group
+sizes. A policy targeting the more frequent group scores 60\% if one
+averages rows indiscriminately. Pairing restores its score to 50\%.

@@ -1,0 +1,117 @@
+
+There are three different questions. Could \emph{any} controller succeed without
+the image? Is the relevant information readable from a representation? Does
+supplying the correct information help a particular decision rule? In our
+controlled experiments a simple probe can recover the door from 286 of 294
+distinct images in a frozen encoder, yet its planner misses all 256 cases in
+which we move the door. A positive answer to the second question settles
+neither of the others.
+
+\paragraph{Prior evidence.}
+LeWorldModel predicts future representations from images and actions
+\citep{maes}. \citet{singh} documents the importance of the evaluation
+protocol. \citet{lei} intervenes on states and commands, and \citet{lu} study
+how prediction errors reorder candidates. \citet{wen} evaluate transfer
+to new layouts. CLEAR-LeWM corrects sampling and collision handling
+\citep{clear,sun}. We ask how well a controller can do after withholding
+information, including when it may choose commands outside the benchmark
+designer's candidate set. Our conclusions concern attainable behavior.
+We do not infer that the released neural planner follows our strategy.
+
+\section{Removing the first observation}
+\label{sec:archive}
+\paragraph{Protocol.}
+TwoRoom displays a red dot, a divider and an opening in both the start and
+goal images. The original map is fixed. A raw command in $[-1,1]^2$ moves the dot
+up to five pixels per coordinate before collision handling. Under the released
+configuration the goal is an image 25 actions later in the same demonstration.
+A hit occurs at the first post-action distance strictly below 16 pixels within
+50 actions. We continue each rollout to distinguish a transient visit from
+terminal success. Table~\ref{tab:contract} specifies what each controller sees.
+The controller knows the geometry and dynamics unless a factor is withheld.
+
+\begin{table}[ht]
+\caption{Information contract. S and G denote initial and goal pixels.
+K means the true map is known or visible. With a question mark we hide the divider
+in both images until any refresh. Refresh gives the only later observation. Original (O), Moderate (M) and
+Strict (S$^*$) all score first hits. Parentheses give action budgets.}
+\label{tab:contract}\centering
+\begin{tabular}{@{}lcccc ll@{}}
+\toprule
+Rule & S & G & Map & Refresh & Commands & Credit\\
+\midrule
+Fixed & no & no & K & none & free (50) & O, M, S$^*$\\
+Stationary & no & no & K & none & zeros (50) & O\\
+Goal, margin 10 & no & yes & K & none & free (50) & O, M, S$^*$\\
+Goal, margin 0 & no & yes & K & none & free (50) & M, S$^*$\\
+Both images & yes & yes & K & none & free (50) & O\\
+Delayed & no & yes & K & 25 & wait 25, free 25 & O, M, S$^*$\\
+Door hidden & yes & yes & ? & none & menu or free (25) & O\\
+Start hidden & no & yes & K & none & menu or free (25) & O\\
+Goal hidden & yes & no & K & none & menu or free (25) & O\\
+Late start & no & yes & K & after $k$ & free (50) & O\\
+Late map & yes & yes & ? & 25 & free (50) & O\\
+Absent goal & yes & no & K & 25 & free (50) & O\\
+Learned rankers & yes & yes & K & none & either menu (25) & O\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{One trial per episode first.}
+Of 10,000 episodes we excluded 50 previously examined ones and used 7,466
+for development, 494 for selection and 1,990 for confirmation. We sampled
+one eligible start uniformly within each confirmation episode. The fixed
+sequence was optimized on development windows. The goal rule reads the
+first row-major maximum of red minus green, chooses a route, and issues all
+50 commands before execution. A subsequent two-image comparator reads both
+dots and simulates its own commands to steer through the opening. It uses
+a different strategy, so its performance gap does not isolate a sensor effect.
+Appendix~\ref{app:algorithm} gives the rules.
+
+\begin{table}[ht]
+\caption{Original TwoRoom. Left columns give counts out of 1,990.
+Right columns use all 134,345 overlapping windows in the same episodes.
+Each pair of percentages gives any hit by 50 and success at 50.}
+\label{tab:original}\centering
+\begin{tabular}{@{}lrrr rr@{}}
+\toprule
+Input & By 25 & By 50 & At 50 & Equal episodes (\%) & Equal windows (\%)\\
+\midrule
+Neither & 1,060 & 1,512 & 161 & 76.64 / 8.11 & 78.58 / 8.16\\
+Goal & 382 & 1,967 & 1,717 & 98.84 / 86.74 & 98.87 / 86.42\\
+Both & 1,983 & 1,983 & 1,983 & 99.75 / 99.72 & 99.77 / 99.73\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:original}, goal only minus fixed changes from $-34.1$
+percentage points by step 25 to $+22.9$ by step 50. Paired 95\% intervals are
+$[-36.7,-31.5]$ and $[21.0,24.8]$. Of the 1,967 goal-only successes, 1,216
+first hit on the last command. The two-image rule gains
+0.80 points in first hits $[0.30,1.36]$, and 13.37 points at step 50
+$[11.86,14.92]$. These are percentile intervals over 10,000 paired resamples
+of episodes. In the full replay, each resampled episode carries all its windows.
+Equal episode weights average within episode first. Equal window weights
+divide total hits by total windows. These are two views of the same sample.
+
+\paragraph{Removing the maneuver.}
+Among the 1,856 trials initially outside tolerance, a stationary rule
+solves none, the fixed rule solves 1,382 and goal only solves 1,833.
+Setting the three downward commands on the door route to zero vertically,
+with all other components unchanged, leaves 1,656 successes. On the 300
+trials with one endpoint at $x\le100$ and the other at $x\ge124$, the
+same intervention reduces 298 successes to 173. This isolates the value
+of the pulse for this policy.
+
+\paragraph{Waiting is a different shortcut.}
+If waiting leaves the state unchanged and the remaining budget covers a
+demonstrated path, observing the full state at the refresh can suffice to
+plan from scratch. With partial observations, indistinguishable states must
+also admit a common successful continuation. After 25 zero commands, 134,050
+of 134,345 original starts were unchanged. The others moved on the first
+clamp. Appending the archived commands establishes individual feasibility
+on every case. A separate controller uses only a simulated image at step 25
+and the archived goal. It solves 134,343 windows, including 122,053 of the
+122,055 still outside tolerance. Both misses belong to one episode. This
+post-hoc result concerns \emph{when} a controller must look. In this archive comparison,
+the fixed and goal-only rules never see the acting agent.

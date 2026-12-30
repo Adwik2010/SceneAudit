@@ -1,0 +1,39 @@
+
+\paragraph{The new comparison reverses the gain.}
+Each of 64 base layouts appears twice, translated by 13 or 39 pixels,
+with openings at 62 and 114 or 88 and 140. Both arms saw the same
+training starts and commands. On the new 1,024 tests, varied training
+gained 18 hits and lost 124 with correct images. The net losses were
+34 and 72 out of 512 by translation. Table~\ref{tab:fresh} shows a
+decrease of 3.37 points in the extra benefit of seeing the correct door.
+The frozen features still distinguish the doors in 257/304 and 263/304
+distinct images. For the unchanged checkpoint, $M,L,W$ were 323, 290.5
+and 258 hits.
+
+\begin{table}[ht]
+\caption{Fresh paired fit on unseen heights. Counts include exact expectations
+over the displayed opening. Differences are percentage points with 95\%
+percentile intervals from 40,000 paired resamples of base layouts, retaining
+both translations and all eight cases per translation.}
+\centering\label{tab:fresh}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Display & Fixed & Varied & Difference & Interval\\
+\midrule
+Correct $M$ &371&265&$-10.35$&$[-12.30,-8.40]$\\
+Random $L$ &338.5&267&$-6.98$&$[-8.15,-5.71]$\\
+Swapped $W$ &306&269&$-3.61$&$[-4.59,-2.64]$\\
+Correct minus random &32.5&$-2$&$-3.37$&$[-4.35,-2.44]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two further minibatch orders on these same data yielded $\Delta M$ of
+$-12.11$ and $-15.43$ points, with $\Delta(M-L)$ of $-4.05$ and $-4.39$.
+The fixed arm benefited from the correct wall by 3.17 points. For the
+varied arm the estimate was $-0.20$ $[-0.63,0.29]$. Thus the contrast
+does not establish that the correct display hurts the varied arm.
+The intervals condition on each fit. These repetitions do not measure
+variation over training draws. Both training examples and test layouts
+changed between studies. The reversal therefore limits the generality of
+the earlier gain without identifying its cause.

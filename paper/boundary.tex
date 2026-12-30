@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.158cm,y=.59cm,font=\small]
+\foreach \y/\edge/\center/\ok/\col in {1/154/170/hit/tealfig,-1/155/171/miss/rustfig}{
+  \node[anchor=east] at (149,\y) {Target \center};
+  \draw[gray] (150,\y)--(188,\y);
+  \draw[\col,line width=4pt,opacity=.32] (\edge,\y)--({\center+16},\y);
+  \draw[\col,fill=white] (\edge,\y) circle (2pt);
+  \draw[\col,fill=white] ({\center+16},\y) circle (2pt);
+  \draw[\col,line width=.85pt] (\center,{\y-.17})--(\center,{\y+.17});
+  \node[anchor=west,\col] at (189,\y) {\textbf{\ok}};
+  \draw[black,line width=.8pt] (154.5,{\y+.12})--(154.5,{\y+.4});
+  \fill (154.5,{\y+.07})--(154.25,{\y+.2})--(154.75,{\y+.2})--cycle;
+  \node[above] at (154.5,{\y+.28}) {154.5};
+  \node[below,\col] at (\edge,{\y-.09}) {\edge};
+  \node[above,\col] at (\center,{\y+.08}) {\center};
+}
+\end{tikzpicture}

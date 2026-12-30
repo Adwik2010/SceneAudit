@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "494b1a02f0765cd9a0d9daf1786c419ced1009977fc45d01e3158932f8d080ca",
+  "metadata_sha256": "427f31dc46ed9407285fb84bb66970c44c350f2bfec738260314c9dce7c5f85e",
+  "official_pool": 670808,
+  "omitted_row": 920783,
+  "eligible": 134346,
+  "chunks": 1849,
+  "native_goals_decoded": 134346,
+  "comparisons": 1990,
+  "channel_values": 299550720,
+  "channels_changed": 104115,
+  "max_abs_delta": 1,
+  "images_changed": 1990,
+  "coords_changed": 0,
+  "sha256_concatenated_draw_frame_digests": "0e2203c93d191ee5f5718ce1d213bdacf073dad18bb9ea4f3efc7297693d7a2e",
+  "numpy": "2.4.2",
+  "h5py": "3.16.0",
+  "zstandard": "0.26.0",
+  "blosc": "1.11.4"
+}

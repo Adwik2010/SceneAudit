@@ -1,0 +1,245 @@
+\section{Controller details}\label{app:algorithm}
+\paragraph{Data and splits.}
+We used the public TwoRoom training archive. An episode of length $n$
+admits offsets $0,\ldots,n-26$. We sampled one per episode using NumPy
+PCG64 with seed 20261229 before selecting the splits. The full window
+analysis matches sampler support, omitting the last global candidate
+(row 920783). Removing the 50 episode IDs from the initial public
+evaluation, the zero-based ID ranges below 7500, 7500--7999 and
+8000--9999 define development, selection and confirmation. This split
+concerns the hand-designed rules. The pretrained encoder can have seen
+these episodes. The two-image and delayed controls were added after
+inspection of the initial results.
+
+\paragraph{Fixed sequence and timing.}
+We optimized one 50-command sequence by evolving trajectories initialized
+from spirals. We retained the best of 15 finalists by validation hits.
+The goal controller combines a sweep and a route via the door. Selection
+considered 120 sweep variants and 896 goal variants. We fix this policy
+for the original results. The zero-margin revision applies only in the
+corrected comparison. Step indices $i$ in the pseudocode below start at
+zero. Each output is a pair of raw velocity components. Positive vertical
+velocity moves down. We never change a command in response to contact.
+
+\begin{samepage}
+\begin{quote}\small
+\textbf{Algorithm 1. Goal image to 50 commands}\\
+Read $(u,v)$ at the first row-major maximum of signed red minus green.\\
+Set $s=1$ if $u\le112$, else $s=-1$. Let $x=\min(u,224-u)$.\\
+\textbf{If} $v\le110$, take margin $r\in\{10,0\}$.\\
+\hspace*{1em}Set $t(z)=50-\lceil\max(0,z-21-r)/5\rceil$.\\
+\hspace*{1em}For each $i=0,\ldots,49$, set $a=-1$ before $t(x)$, else $+1$.\\
+\hspace*{1em}Set $b=-1$ for $i<12$, $+1$ for $12\le i<15$, zero for $15\le i<20$.\\
+\hspace*{1em}For $i\ge20$, set $b=-1$ before $t(v)$, else $+1$. Emit $(sa,b)$.\\
+\textbf{Else} set $d=(\min(x,99)-21)/5$, $j=22+\lceil d\rceil-3$, $h=50-j$.\\
+\hspace*{1em}Take $f=1$ if $v\le112$, else $f=-1$.\\
+\hspace*{1em}Set $q=j$ if $\min(v,224-v)-21\le5h$, else $q=\lfloor h/2\rfloor$.\\
+\hspace*{1em}For each $i$, set $a=-1$ before 22, else clip $d-i+22$ to $[0,1]$.\\
+\hspace*{1em}Set $b=-1$ before $q$, zero from $q$ to $j-1$, then $+1$. Emit $(sa,fb)$.
+\end{quote}
+\end{samepage}
+
+\paragraph{Two images and delayed vision.}
+The two-image planner simulates from the decoded start, moving up to
+five pixels per axis toward the decoded goal. When the predicted dot
+and goal lie on opposite sides it first clips the desired height to
+$[35,63]$. The seven misses in the single-draw sample all ended on the
+wrong side of the wall. For delayed vision, let $p,g$ be the decoded
+centers after waiting and at the goal. Go directly to $g$ if both dots
+have $x\le100$, both have $x\ge124$, or both are within 14 vertically
+of 49. Otherwise first visit $(\mathrm{clip}(p_x,99,125),49)$ and
+$(\mathrm{clip}(g_x,99,125),49)$ in order. Move up to five per axis,
+integrating commands without further observations. The separate check
+that replays demonstrated actions has privileged information.
+
+\section{Fresh source construction}\label{app:fresh}
+The archive census and the two new samples share the same map. The
+public manifest seeds were 0, 1 and 42 for each criterion. The new
+design uses two separate PCG64 streams with seed vectors $(731905,j)$.
+Before conditioning, signs are fair and uniform draws independent.
+The local plan and digests have no external timestamp.
+
+\paragraph{Heading ($j=0$).}
+Start at $(112\pm U[12,72],U[21,111])$ and point at $(112,U[42,56])$.
+Rescale the vector so its largest absolute component is $U[2,4]$ pixels.
+Divide by five and add independent $U[-0.12,0.12]$ command noise on
+each axis at each step. Of 1,166 draws, 142 did not finish strictly
+on the opposite side. Six accepted goals decoded to $x=112$, which
+Algorithm 1 assigns to the left. Two were physically on the right.
+
+\paragraph{Waypoints ($j=1$).}
+Choose start and intended endpoint uniformly in opposite rectangles
+$[21,99]\times[21,203]$ and $[125,203]\times[21,203]$, in either order.
+At the inner edges use the same height $U[43,55]$. Allow six commands
+between those edges. Each outer leg needs at least one command and
+at least its maximum axis displacement divided by five, rounded up.
+Reject if those minima exceed 19 in total. Divide any spare commands
+uniformly among possible integer splits and use constant velocities
+per leg. This budget test rejected 6,279 of 7,303 proposals.
+
+\paragraph{Eligibility and verification.}
+Use the reached position at step 25. Require clear endpoints on opposite
+sides, valid motion throughout, a full-clearance crossing and initial
+distance at least 16. No further rejections occurred. The zero-margin
+Strict hit rates have 95\% Wilson intervals of $[89.0,92.5]\%$ and
+$[84.7,88.8]\%$, respectively. Moderate first hits changed from 1,019
+to 1,018 and from 982 to 973. We also ran the installed CLEAR success
+hook on the pinned environment methods. All 8,192 comparisons of rule,
+criterion and episode agreed on first hit, terminal label, crossing,
+invalid segments and final position. The renderers differed in pixel
+bytes but yielded identical goal coordinates on all 2,048 episodes.
+This compares implementations sharing geometry. It does not reproduce
+an end-to-end planner run.
+
+\section{Common plan experiment}\label{app:menu}
+On steps 3--10 and 16--23, place eight copies each of two distinct
+values drawn from $\{-4.5,0,4.5\}$ pixels vertically, in every possible
+order. Other vertical moves are zero. The horizontal increment is
+3.95 except on steps 11--15, when it is five. There are
+$3\binom{16}{8}=38{,}610$ sequences. In lexicographic order of
+(door, start height, target height), winning counts are
+$8{,}820,65,65,1,1,65,65,8{,}820$ for either target coordinate.
+We verified every label with integer coordinates in twentieths of
+a pixel and float32 integration. A zero command at 26 adds no wins.
+The independent one-step comparison used 4,851 combinations of
+position and command, including outer clipping, both wall pushes,
+$x=112$ and equality at the opening boundary. Distance exactly 16
+fails. We also checked all 32 combinations of the four dot pairs,
+two doors, two target abscissas and two horizons for the free witness.
+
+\paragraph{Reading Figure~\ref{fig:pixel}.}
+For a target at height 57 the first run passes the lower opening
+centered at 101. At step 11 it is at $x=115$. The other run is at
+99.5. The second passes the upper opening on step 18 at $x=114.5$.
+At step 19 the wall pushes it to 124.5. Both finish at the target
+height, so horizontal distance alone decides the outcome. A speed
+bound that ignored the forward push would rule out this valid solution.
+
+\section{Travel time certificates}\label{app:proofs}
+All bounds below concern balanced comparisons. The hidden level must
+remain unknown, including through ordering, seeds, identifiers or
+feedback. The controller may know both alternatives and every other
+variable. A common random tape gives the deterministic inequality
+conditionally on that tape. A plan solving one member attains one half.
+Write $X=x$ for rightward travel and $X=224-x$ for leftward travel.
+A side change enters $x\ge112$ from the left or $x<112$ from the right.
+
+\paragraph{Three separate omissions on a crossed design.}
+Choose starting $X$ in 58--61 and target $X$ in 196--201. Pick one
+integer in each range of each pair of ranges below and cross the three
+binary factors. Use start heights 87--90 and 134--137, goal heights
+86--90 and 134--138, and door centers 77--79 and 145--147. The eight
+cases in a layout have equal mass. There is no refresh. Through ten
+moves $X\le111$. A first crossing at $c$ gives $X\le117$ and
+$X\le124.5$ one action later. A hit needs $X>180$. Even for $c=11$
+the bound at step 23 is $124.5+11(5)=179.5$. For $c\ge13$ that
+bound holds through step 25. Thus $c$ is 11 or 12 and hits occur only
+at 24 or 25.
+
+With the start concealed, vertical positions cannot clip through step
+12. At their two crossing times the heights differ by at least
+$44-5=39$, exceeding the 31.5 width of one opening. With the door
+concealed, identical vertical motion cannot join two bands at least
+34.5 apart in one step. With the goal concealed, one trajectory cannot
+reach disks separated vertically by more than $44-32=12$ in one step.
+These arguments allow different hit times.
+
+An informed rule drives at full horizontal speed. Approach the edge of
+the opening band nearest 112 vertically, hold there through step 11,
+move one pixel toward 112 on step 12 and then seek the target height.
+This gives $X=189.5$ and exact target height at 25. The dot and gap
+are readable from RGB in this family. We checked that changing the wall
+changes both views, then covered the same 11 columns of both images
+with gray and verified equality within each map pair.
+
+\paragraph{Start omitted until step 25.}
+Use either direction, $X$ from 21 to 26, target $X$ of 202 or 203,
+target height 177 or 178, and door 49. Pair each of heights 21--22
+with each of 201--203. The latter require at least 28 negative moves
+to enter the opening band and at least 20 positive moves afterwards.
+At least 23 of the first 25 must therefore be negative. The former
+require at least 28 positive moves overall, including at least three
+in the first half. These conditions are incompatible. The 48 settings
+give 288 equally weighted pairs from 240 rows. Weights per row are
+$1/192$ for small heights and $1/288$ for large ones.
+
+\paragraph{Map or goal omitted.}
+Use either direction from $X=21$ to 203, heights 110--114, door centers
+35--39 or 185--189 and target heights 38--42 or 182--186. There are
+1,000 combinations. A crossing cannot precede 19. For a hit $X>187$
+is necessary. After a crossing, one more step and 12 subsequent steps
+give at most $124.5+60=184.5$. Hence crossing must occur by 36 and
+a hit cannot precede 33. If the map is disclosed only after step 25,
+the shared height then must be within $11(5)=55$ of each possible
+opening band. Their separation is at least 114.5. If the goal remains
+hidden throughout, even the refresh gives the same observation. One
+trajectory cannot visit both disks in the remaining 17 steps after the
+earliest possible hit. Their vertical separation exceeds 108.
+
+\section{Model comparison and secondary checks}
+\paragraph{One-step predictors.}
+In the 25-action family, the learned contact models are decision trees
+of depth at most 16 with at least two examples per leaf. For each seed
+we generate 4,096 training pairs near the wall. In the varied arm we
+sample integer door heights from 35 to 177 excluding the six test
+heights. The rule estimates speed from the median vertical displacement
+per unit command, then labels deviations over 0.25 pixel from the free
+horizontal prediction as contact. Both trees use the projected horizontal
+distance from the wall with sign set by the starting side. The absolute
+tree adds projected height and gap center. The local tree instead adds
+the interpolated count of bright pixels in seven rows centered at the
+projected height in column 112. On predicted contact the horizontal
+coordinate resets to the estimated contact distance on the starting side.
+All plans roll forward without new observations.
+
+\paragraph{The separate eight-plan family.}
+Draw 64 layouts with directed initial $X$ in 55--68 and goal $X$ in
+161--170. Alternate directions. For both start and goal, draw one
+height from 54--57 and another from 93--96, independently. Use both
+door centers 49 and 101. For each of the eight combinations, move in
+ten equal steps to $(99,\mathrm{door})$ in directed coordinates, cross
+in five full horizontal steps, then interpolate to the goal over ten
+more. Shuffle once per layout. Translations add the same amount to
+every height while preserving the plans. The first study used layout
+seed 841201 and shifts 0 and 52, then a separate set at shift 26.
+Training draws 748113--748115 used orders 6441--6443 respectively.
+
+\paragraph{Using free commands on the same layouts.}
+Let $c$ be the earliest side change at full speed from the visible
+starting abscissa, respecting the strict leftward crossing. Use the
+two vertical waypoints of Figure~\ref{fig:pixel}, shifted with the
+layout. Visit the band farther from the goal height first. Replace
+steps 11 and 18 with $c$ and $c+7$, pausing horizontally from $c+1$
+through $c+4$. After $c+8$ stop advancing when the later run would
+reach nine pixels short of the target in directed coordinates.
+The two original panels each yield 484/512 hits. The three panels at
+shifts 13, 26 and 39 each yield 504/512. All misses follow a second
+crossing at 19 and finish at directed 149.5 with targets from 166
+through 170. All five panels permit 512 hits by 26.
+
+\paragraph{Matched fits.}
+The original checkpoints are the public TwoRoom release and the NGC
+retraining at seed 3073, epoch 10. For the new fits we used data seed
+748116, layout seed 200524 and minibatch orders 6444, 6445 and 6446.
+The first order was designated primary before examining fit outcomes.
+We use AdamW with learning rate $3\times10^{-5}$, batches
+of 64 and projected mean squared error. Each decision uses one image
+of history, five predicted blocks and the first minimum over eight plans.
+Both images show the same displayed door. Changing it never changes
+the physical score function. Within each translation we average
+embeddings for exact RGB duplicates before fitting the centroid probes.
+The primary correct-wall counts in order of opening height 62, 114, 88
+and 140 are 256, 0, 49 and 66 for fixed training and 214, 8, 4 and 39
+for varied training. None of the fitted choices changed its success
+label when scored at step 25 alone.
+
+\paragraph{Secondary diagnostics.}
+If a selector sees the full scene but only the action histogram and
+two time positions, the best mean success on the permutation bank
+is 22.39\%, assuming uniformly hidden order within each compatible
+class. Eight positions suffice. This tests the commanded sequence.
+A separate PushT check used 960 starts in 240 episodes with a menu
+of five supplied expert suffixes and a zero plan. An RGB rule using
+pusher location obtained 953 hits, compared with 954 for an oracle.
+It uses scene information and a privileged menu. Neither check
+establishes that a second benchmark can be solved without the start.

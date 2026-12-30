@@ -1,0 +1,72 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2027_conference,times}
+\input{math_commands.tex}
+\usepackage{graphicx,booktabs,microtype,tikz}
+\usepackage{etoolbox}
+% The stock anonymous template asserts a submission. Change only those
+% status strings for this public copy. The distributed style is unmodified.
+\makeatletter
+\patchcmd{\@maketitle}{Under review as a conference paper at ICLR 2027}
+  {SceneAudit \enspace / \enspace AI-generated research record}
+  {}{\PackageError{SceneAudit}{Unexpected template header}{}}
+\patchcmd{\@maketitle}{Paper under double-blind review}
+  {Public research draft. No conference submission.}
+  {}{\PackageError{SceneAudit}{Unexpected template status}{}}
+\makeatother
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{pdftitle={SceneAudit: Can a World-Model Test Require the Starting Image?},pdfauthor={},pdfsubject={Research record},hidelinks}
+\definecolor{tealfig}{RGB}{0,105,103}
+\definecolor{rustfig}{RGB}{165,66,29}
+\title{SceneAudit: Can a World-Model Test\\ Require the Starting Image?}
+\author{Anonymous}
+%\iclrfinalcopy
+\begin{document}
+\maketitle
+\begin{abstract}
+A planner that reaches its goal may have learned little about the starting scene.
+In the TwoRoom evaluation of LeWorldModel, a controller given just the goal image
+solves 1,967 of 1,990 episodes by using wall contact to reduce position uncertainty.
+After a change to its stopping distance, it also solves 91\% and 87\% of two new sets
+of corrected, cross-room trials. How can an evaluation make the starting image
+indispensable? Restricting the available plans can give a misleading answer.
+Moving a target one pixel preserves 308,880 plan outcomes yet halves the best
+map-blind score with unrestricted actions. We construct paired tasks where
+travel time forces different early decisions. In one pair, delaying the first
+state observation from step 21 to step 22 reduces the best start-blind score from 100\% to 50\%.
+These tests separate information required for success from information a
+learned planner encodes or uses.
+\end{abstract}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{trajectory.pdf}
+\caption{Two actual episodes begin 149.6 pixels apart. Their goals differ by 0.91 pixels
+but decode to the same location. Identical commands bring both agents to $(21,21)$.
+Curves use one draw per episode. Shading shows pointwise 95\% episode bootstrap
+intervals. \emph{By} counts any hit and \emph{at} scores the final position alone.}
+\label{fig:reset}
+\end{figure}
+
+\section{What does reaching a goal tell us?}
+\label{sec:intro}
+In Figure~\ref{fig:reset}, the controller without a starting image trails a fixed
+sequence at step 25. By step 50 it nearly matches a controller with both images.
+The wall does useful work. Driving into a corner brings initially distinct positions
+together, so a return trip can begin from a known location. Sensorless manipulation
+has long exploited this effect \citep{erdmann}. The question for world-model
+evaluation is how much visual understanding the score certifies.
+
+\input{protocol}
+\input{corrected}
+\input{planning}
+\input{design}
+\input{learning}
+\clearpage
+\input{discussion}
+\clearpage
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+\appendix
+\input{appendix}
+\end{document}
