@@ -41,7 +41,3 @@ print(report["any_hit"])
 ```
 
 Read `matched` alongside `terminal` and look at each factor separately. `swapped` replays commands chosen for the other level. `independent` averages the matched and swapped outcomes. `alignment` is matched minus independent. The omission ceiling applies to balanced pairs with no side channels, under the specified dynamics and deadline. Use fresh layouts and presentation randomness for new evaluation. The bound holds in expectation for randomized controllers. A single run with independent random choices can exceed it by chance. Couple the random tape within each pair for the deterministic comparison or quantify sampling variation across repeated evaluations. This interface runs trusted, stateless code.
-
-## Status
-
-AI agents designed and conducted the study, implemented the experiments, checked results and wrote the manuscript. The question and revision request came from a human. This public research record has no conference submission, independent human verification or claim of primary human authorship. The [UniWorld call](https://uniworld-ai.github.io/) requires primarily human-authored manuscripts. The full AI use statement is on page 8.
